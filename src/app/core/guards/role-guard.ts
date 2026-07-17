@@ -1,0 +1,19 @@
+import { inject } from '@angular/core';
+import { CanActivateFn } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+
+export const roleGuard:CanActivateFn =
+(route)=>{
+
+ const auth=
+ inject(AuthService);
+
+ const role=
+ route.data['role'];
+
+ if(auth.getRole()==role){
+   return true;
+ }
+
+ return false;
+};

@@ -1,0 +1,72 @@
+<!-- <div class="row">
+
+    <div class="col-md-3">
+
+        <h4>To Do</h4>
+
+        <div cdkDropList #todoList="cdkDropList" [cdkDropListData]="todo" [cdkDropListConnectedTo]="[
+        progressList,
+        blockedList,
+        completedList
+      ]" (cdkDropListDropped)="drop($event)">
+
+            <div *ngFor="let task of todo" cdkDrag>
+
+                <mat-card>
+                    {{ task.name }}
+                </mat-card>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="col-md-3">
+
+        <h4>In Progress</h4>
+
+        <div cdkDropList #progressList="cdkDropList" [cdkDropListData]="inProgress" [cdkDropListConnectedTo]="[
+        todoList,
+        blockedList,
+        completedList
+      ]" (cdkDropListDropped)="drop($event)">
+
+            <div *ngFor="let task of inProgress" cdkDrag>
+
+                <mat-card>
+                    {{ task.name }}
+                </mat-card>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div> -->
+<div class="board">
+
+ <div
+    cdkDropList
+    [cdkDropListData]="todo"
+    class="column"
+    (cdkDropListDropped)="drop($event)">
+
+    <h3>TO DO</h3>
+
+ </div>
+
+ <div
+    cdkDropList
+    [cdkDropListData]="inProgress"
+    class="column"
+    (cdkDropListDropped)="drop($event)">
+
+     <h3>IN PROGRESS</h3>
+
+ </div>
+
+</div>

@@ -1,0 +1,36 @@
+// import { inject } from '@angular/core';
+// import { CanActivateFn, Router } from '@angular/router';
+
+// export const authGuard: CanActivateFn = () => {
+
+//   const router = inject(Router);
+
+//   const loggedIn =
+//     localStorage.getItem('isLoggedIn');
+
+//   if (loggedIn === 'true') {
+//     return true;
+//   }
+
+//   return router.createUrlTree(['/login']);
+// };
+import { inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { CanActivateFn, Router } from '@angular/router';
+
+export const authGuard: CanActivateFn = () => {
+
+  const router = inject(Router);
+  const platformId = inject(PLATFORM_ID);
+
+  if (!isPlatformBrowser(platformId)) {
+    return router.createUrlTree(['/login']);
+  }
+
+  const loggedIn =
+    localStorage.getItem('isLoggedIn');
+
+  return loggedIn === 'true'
+    ? true
+    : router.createUrlTree(['/login']);
+};
